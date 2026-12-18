@@ -44,11 +44,11 @@ window.MEOWARCH_RENDER = (() => {
   }
 
   function checksumBox(release) {
-    const iso = release?.artifacts?.iso || {};
-    const boot = release?.artifacts?.bootImg || {};
-    const file = iso.fileName || boot.fileName;
-    const hash = iso.sha256 || boot.sha256;
-    if (!file || !hash) return "";
+    const artifacts = release?.artifacts;
+    const artifact = [artifacts?.iso, artifacts?.bootImg]
+      .find((entry) => entry?.fileName && entry?.sha256);
+    if (!artifact) return "";
+    const { fileName: file, sha256: hash } = artifact;
     return `
       <div class="checksum" role="group" aria-label="${escapeHtml(t("art.checksum"))}">
         <div class="c-cmd">$ sha256sum ${escapeHtml(file)}</div>
